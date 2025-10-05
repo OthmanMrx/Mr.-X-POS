@@ -11,6 +11,8 @@
             --secondary-color: #6c757d;
             --success-color: #28a745;
             --danger-color: #dc3545;
+            --info-color: #17a2b8;
+            --warning-color: #ffc107;
             --light-color: #f8f9fa;
             --dark-color: #343a40;
             --font-family: 'Tahoma', sans-serif;
@@ -89,6 +91,31 @@
             border-radius: 5px;
             cursor: pointer;
         }
+        .invoice-nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 5px;
+        }
+        .invoice-nav-btn {
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--primary-color);
+            user-select: none;
+        }
+        .invoice-nav-btn:hover { color: #0056b3; }
+        .invoice-nav-display {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--dark-color);
+            background-color: #fff;
+            padding: 5px 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            min-width: 120px;
+            text-align: center;
+        }
 
         .tabs { display: flex; background-color: var(--light-color); border-bottom: 1px solid #dee2e6; }
         .tab-button { padding: 15px 25px; border: none; background: none; cursor: pointer; font-size: 18px; font-weight: bold; color: var(--secondary-color); }
@@ -109,6 +136,7 @@
         .receipt-controls { display: flex; gap: 10px; margin-top: 15px; }
         .receipt-controls button { flex-grow: 1; padding: 15px; font-size: 18px; font-weight: bold; border: none; border-radius: 5px; cursor: pointer; }
         #btn-save-sale { background-color: var(--success-color); color: white; }
+        #btn-print-receipt { background-color: var(--info-color); color: white; } /* NEW */
         #btn-new-sale { background-color: var(--secondary-color); color: white; }
 
         .favorite-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 120px; border: 1px solid #ccc; border-radius: 5px; cursor: pointer; background-color: white; transition: box-shadow 0.2s; padding: 5px; }
@@ -123,153 +151,50 @@
         .expense-form input { width: 100%; padding: 10px; font-size: 16px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
         .expense-form button { width: 100%; padding: 12px; font-size: 18px; background-color: var(--success-color); color: white; border: none; border-radius: 4px; cursor: pointer; }
 
-        /* ==== START: أنماط النافذة المنبثقة للبحث ==== */
+        .shift-info-container { display: flex; justify-content: center; align-items: center; height: 100%; gap: 30px; }
+        .info-card { padding: 30px; border-radius: 10px; color: white; text-align: center; width: 250px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        .info-card h3 { margin: 0 0 10px 0; font-size: 18px; border-bottom: 1px solid rgba(255,255,255,0.5); padding-bottom: 10px; }
+        .info-card p { margin: 0; font-size: 28px; font-weight: bold; }
+        .card-start { background: linear-gradient(45deg, var(--secondary-color), #868e96); }
+        .card-sales { background: linear-gradient(45deg, var(--success-color), #218838); }
+        .card-expected { background: linear-gradient(45deg, var(--info-color), #138496); }
+
         .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.6);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.6); display: flex; justify-content: center;
+            align-items: center; z-index: 1000;
         }
         .modal-content {
-            background: white;
-            padding: 25px;
-            border-radius: 8px;
-            width: 500px;
-            max-width: 90%;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
-            display: flex;
-            flex-direction: column;
+            background: white; padding: 25px; border-radius: 8px; width: 500px;
+            max-width: 90%; box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            display: flex; flex-direction: column;
         }
-        #modal-search-input {
-            width: 100%;
-            padding: 10px;
-            font-size: 16px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            margin-bottom: 10px;
-            box-sizing: border-box;
-        }
-        #modal-results {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            max-height: 200px;
-            overflow-y: auto;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-        }
-        #modal-results li {
-            padding: 10px;
-            cursor: pointer;
-            border-bottom: 1px solid #eee;
-        }
-        #modal-results li:hover {
-            background-color: #f0f0f0;
-        }
-        #modal-results li.selected {
-            background-color: var(--primary-color);
-            color: white;
-        }
-        .modal-footer {
-            margin-top: 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-        }
-        .quantity-control {
-            display: flex;
-            align-items: center;
-        }
-        .quantity-control button {
-            width: 40px;
-            height: 40px;
-            font-size: 20px;
-            border: 1px solid #ccc;
-            cursor: pointer;
-        }
-        .quantity-control input {
-            width: 60px;
-            height: 40px;
-            text-align: center;
-            font-size: 18px;
-            border: 1px solid #ccc;
-            margin: 0 5px;
-            box-sizing: border-box;
-        }
-        .price-display {
-            font-size: 16px;
-            font-weight: bold;
-        }
-        .modal-footer .actions button {
-            padding: 10px 15px;
-            border: none;
-            border-radius: 4px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-        .modal-btn-add {
-            background-color: var(--success-color);
-            color: white;
-        }
-        .modal-btn-cancel {
-            background-color: var(--secondary-color);
-            color: white;
-        }
-        /* ==== END: أنماط النافذة المنبثقة للبحث ==== */
+        #modal-search-input { width: 100%; padding: 10px; font-size: 16px; border: 1px solid #ccc; border-radius: 4px; margin-bottom: 10px; box-sizing: border-box; }
+        #modal-results { list-style: none; padding: 0; margin: 0; max-height: 200px; overflow-y: auto; border: 1px solid #ccc; border-radius: 4px; }
+        #modal-results li { padding: 10px; cursor: pointer; border-bottom: 1px solid #eee; }
+        #modal-results li:hover { background-color: #f0f0f0; }
+        #modal-results li.selected { background-color: var(--primary-color); color: white; }
+        .modal-footer { margin-top: 20px; display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+        .quantity-control { display: flex; align-items: center; }
+        .quantity-control button { width: 40px; height: 40px; font-size: 20px; border: 1px solid #ccc; cursor: pointer; }
+        .quantity-control input { width: 60px; height: 40px; text-align: center; font-size: 18px; border: 1px solid #ccc; margin: 0 5px; box-sizing: border-box; }
+        .price-display { font-size: 16px; font-weight: bold; }
+        .modal-footer .actions button { padding: 10px 15px; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; }
+        .modal-btn-add { background-color: var(--success-color); color: white; }
+        .modal-btn-cancel { background-color: var(--secondary-color); color: white; }
         
         @media print {
-            @page {
-                size: 80mm auto;
-                margin: 0;
-            }
-            body > *:not(#printable-receipt) {
-                display: none;
-            }
-            #printable-receipt, #printable-receipt * {
-                visibility: visible;
-            }
-            #printable-receipt {
-                display: block;
-                position: absolute;
-                left: 0;
-                top: 0;
-                width: 280px;
-                padding: 10px;
-                box-sizing: border-box;
-                font-family: 'Courier New', Courier, monospace;
-                font-size: 10pt;
-                color: #000;
-            }
-            #printable-receipt h3, #printable-receipt p {
-                text-align: center;
-                margin: 5px 0;
-            }
+            @page { size: 80mm auto; margin: 0; }
+            body > *:not(#printable-receipt) { display: none; }
+            #printable-receipt, #printable-receipt * { visibility: visible; }
+            #printable-receipt { display: block; position: absolute; left: 0; top: 0; width: 280px; padding: 10px; box-sizing: border-box; font-family: 'Courier New', Courier, monospace; font-size: 10pt; color: #000; }
+            #printable-receipt h3, #printable-receipt p { text-align: center; margin: 5px 0; }
             #printable-receipt p { font-size: 9pt; }
-            #printable-receipt table {
-                width: 100%;
-                font-size: 9pt;
-                border-collapse: collapse;
-                margin-top: 10px;
-                margin-bottom: 10px;
-            }
-            #printable-receipt th, #printable-receipt td {
-                padding: 3px 2px;
-                text-align: left;
-            }
+            #printable-receipt table { width: 100%; font-size: 9pt; border-collapse: collapse; margin-top: 10px; margin-bottom: 10px; }
+            #printable-receipt th, #printable-receipt td { padding: 3px 2px; text-align: left; }
             #printable-receipt .text-right { text-align: right; }
             #printable-receipt .text-center { text-align: center; }
-            #printable-receipt .totals {
-                margin-top: 10px;
-                border-top: 1px dashed black;
-                padding-top: 5px;
-            }
+            #printable-receipt .totals { margin-top: 10px; border-top: 1px dashed black; padding-top: 5px; }
         }
     </style>
 </head>
@@ -320,6 +245,11 @@
                     <h2 id="company-name-display" class="company-name"></h2>
                     <div id="company-address-display" class="company-detail-line"></div>
                     <div id="company-phone-display" class="company-detail-line"></div>
+                    <div class="invoice-nav">
+                        <span id="invoice-prev-btn" class="invoice-nav-btn">▶</span>
+                        <div id="invoice-nav-display" class="invoice-nav-display">فاتورة جديدة</div>
+                        <span id="invoice-next-btn" class="invoice-nav-btn">◀</span>
+                    </div>
                 </div>
                 <div class="header-left">
                     <button id="end-shift-btn">إنهاء الوردية</button>
@@ -329,12 +259,12 @@
             <div class="tabs">
                 <button class="tab-button active" data-tab="sales">المبيعات</button>
                 <button class="tab-button" data-tab="expenses">المصاريف</button>
+                <button class="tab-button" data-tab="shift-info">معلومات الوردية</button>
             </div>
 
             <div id="tab-sales" class="tab-content">
                 <div class="sales-container">
-                    <div id="favorites-panel" class="favorites-panel">
-                        </div>
+                    <div id="favorites-panel" class="favorites-panel"></div>
                     <div class="receipt-panel">
                         <div class="receipt-table-container">
                             <table id="sales-table">
@@ -343,7 +273,10 @@
                             </table>
                         </div>
                         <div class="receipt-summary"><h2>الإجمالي: <span id="total-amount">0.00</span></h2></div>
-                        <div class="receipt-controls"><button id="btn-save-sale">ترحيل (F1)</button><button id="btn-new-sale">جديد (F2)</button></div>
+                        <div class="receipt-controls">
+                            <button id="btn-save-sale">ترحيل (F1)</button>
+                            <button id="btn-print-receipt">طباعة</button> <button id="btn-new-sale">جديد (F2)</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -359,6 +292,24 @@
                     </div>
                 </div>
             </div>
+
+            <div id="tab-shift-info" class="tab-content hidden">
+                <div class="shift-info-container">
+                    <div class="info-card card-start">
+                        <h3>الرصيد الافتتاحي للوردية</h3>
+                        <p id="info-starting-cash">0.00</p>
+                    </div>
+                    <div class="info-card card-sales">
+                        <h3>إجمالي مبيعات الوردية</h3>
+                        <p id="info-total-sales">0.00</p>
+                    </div>
+                    <div class="info-card card-expected">
+                        <h3>الرصيد المتوقع في الصندوق</h3>
+                        <p id="info-expected-cash">0.00</p>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </div>
 
@@ -373,7 +324,14 @@
         let allFavorites = [];
         let allMaterials = new Map();
         let currentSaleItems = new Map(); 
-        let selectedModalProduct = null; // NEW: لتخزين المنتج المختار في النافذة
+        let selectedModalProduct = null;
+        
+        let sessionInvoices = [];
+        let currentInvoiceView = { type: 'new', index: -1 };
+        let sessionStartingCash = 0;
+        let sessionTotalSales = 0;
+        let sessionTotalExpenses = 0;
+
 
         const screens = { login: document.getElementById('login-screen'), startShift: document.getElementById('start-shift-screen'), main: document.getElementById('pos-main-screen') };
         const userDisplay = document.getElementById('user-display');
@@ -388,11 +346,19 @@
         const totalAmountSpan = document.getElementById('total-amount');
         const btnSaveSale = document.getElementById('btn-save-sale');
         const btnNewSale = document.getElementById('btn-new-sale');
+        const btnPrintReceipt = document.getElementById('btn-print-receipt'); // NEW
         const btnSaveExpense = document.getElementById('btn-save-expense');
         const expenseDescriptionInput = document.getElementById('expense-description');
         const expenseAmountInput = document.getElementById('expense-amount');
 
-        // NEW: متغيرات النافذة المنبثقة
+        const invoiceNavDisplay = document.getElementById('invoice-nav-display');
+        const invoicePrevBtn = document.getElementById('invoice-prev-btn');
+        const invoiceNextBtn = document.getElementById('invoice-next-btn');
+
+        const infoStartingCash = document.getElementById('info-starting-cash');
+        const infoTotalSales = document.getElementById('info-total-sales');
+        const infoExpectedCash = document.getElementById('info-expected-cash');
+
         const searchModal = document.getElementById('search-modal');
         const modalSearchInput = document.getElementById('modal-search-input');
         const modalResults = document.getElementById('modal-results');
@@ -403,8 +369,11 @@
         const modalAddBtn = document.getElementById('modal-add-btn');
         const modalCloseBtn = document.getElementById('modal-close-btn');
 
-        // ==== START: دوال النافذة المنبثقة الجديدة ====
         function openSearchModal() {
+            if (currentInvoiceView.type === 'view') {
+                alert("لا يمكن إضافة منتجات لفاتورة مؤرشفة. إبدأ فاتورة جديدة أولاً.");
+                return;
+            }
             selectedModalProduct = null;
             modalSearchInput.value = '';
             modalResults.innerHTML = '';
@@ -415,15 +384,11 @@
             modalSearchInput.focus();
         }
 
-        function closeSearchModal() {
-            searchModal.classList.add('hidden');
-        }
-
+        function closeSearchModal() { searchModal.classList.add('hidden'); }
         function handleModalSearch() {
             const query = modalSearchInput.value.toLowerCase();
             modalResults.innerHTML = '';
             if (query.length < 1) return;
-
             let count = 0;
             for (const material of allMaterials.values()) {
                 if (material.material_name.toLowerCase().includes(query)) {
@@ -432,7 +397,7 @@
                     li.dataset.materialId = material.material_id;
                     li.onclick = () => selectProductInModal(material.material_id);
                     modalResults.appendChild(li);
-                    if (++count >= 10) break; // عرض أول 10 نتائج فقط
+                    if (++count >= 10) break;
                 }
             }
         }
@@ -441,10 +406,7 @@
             selectedModalProduct = allMaterials.get(materialId);
             modalPriceSpan.textContent = (parseFloat(selectedModalProduct.price_1) || 0).toFixed(2);
             modalAddBtn.disabled = false;
-            
-            Array.from(modalResults.children).forEach(li => {
-                li.classList.toggle('selected', li.dataset.materialId === materialId);
-            });
+            Array.from(modalResults.children).forEach(li => { li.classList.toggle('selected', li.dataset.materialId === materialId); });
         }
 
         function updateModalQuantity(change) {
@@ -456,37 +418,20 @@
 
         function addModalProductToCart() {
             if (!selectedModalProduct) return;
-            
             const key = selectedModalProduct.material_id;
             const qtyToAdd = parseInt(modalQtyInput.value);
-
-            if (currentSaleItems.has(key)) {
-                currentSaleItems.get(key).qty += qtyToAdd;
-            } else {
-                currentSaleItems.set(key, {
-                    id: selectedModalProduct.material_id,
-                    name: selectedModalProduct.material_name,
-                    qty: qtyToAdd,
-                    price: parseFloat(selectedModalProduct.price_1) || 0
-                });
-            }
+            if (currentSaleItems.has(key)) { currentSaleItems.get(key).qty += qtyToAdd; } 
+            else { currentSaleItems.set(key, { id: selectedModalProduct.material_id, name: selectedModalProduct.material_name, qty: qtyToAdd, price: parseFloat(selectedModalProduct.price_1) || 0 }); }
             renderSaleReceipt();
             closeSearchModal();
         }
-        // ==== END: دوال النافذة المنبثقة الجديدة ====
 
         function getBaghdadISOString() {
             const now = new Date();
             const utcMilliseconds = now.getTime() + (now.getTimezoneOffset() * 60000);
             const baghdadMilliseconds = utcMilliseconds + (180 * 60000);
             const baghdadDate = new Date(baghdadMilliseconds);
-            const year = baghdadDate.getFullYear();
-            const month = String(baghdadDate.getMonth() + 1).padStart(2, '0');
-            const day = String(baghdadDate.getDate()).padStart(2, '0');
-            const hours = String(baghdadDate.getHours()).padStart(2, '0');
-            const minutes = String(baghdadDate.getMinutes()).padStart(2, '0');
-            const seconds = String(baghdadDate.getSeconds()).padStart(2, '0');
-            return `${year}-${month}-${day}T${hours}:${minutes}:${seconds}+03:00`;
+            return baghdadDate.toISOString().replace('Z', '+03:00');
         }
 
         function convertGoogleDriveUrl(url) {
@@ -498,11 +443,24 @@
         }
 
         function showScreen(screenName) { Object.values(screens).forEach(screen => screen.classList.add('hidden')); screens[screenName].classList.remove('hidden'); }
+        
         async function resumeSession(session) {
             currentSessionId = session.session_id;
             sessionStorage.setItem('pos-session-id', currentSessionId);
             userDisplay.textContent = currentUser.email;
+            
+            sessionStartingCash = parseFloat(session.starting_cash) || 0;
+            // Fetch live totals instead of relying on potentially stale session data
+            const [salesResponse, expensesResponse] = await Promise.all([
+                supabaseClient.from('POSSales').select('total_amount').eq('session_id', currentSessionId),
+                supabaseClient.from('POSExpenses').select('amount').eq('session_id', currentSessionId)
+            ]);
+            sessionTotalSales = salesResponse.data?.reduce((sum, current) => sum + current.total_amount, 0) || 0;
+            sessionTotalExpenses = expensesResponse.data?.reduce((sum, current) => sum + current.amount, 0) || 0;
+
             await loadInitialData();
+            await loadSessionInvoices();
+            updateShiftInfoTab();
             showScreen('main');
         }
 
@@ -539,20 +497,10 @@
             const closingCashCounted = parseFloat(closingCashInput);
             if (isNaN(closingCashCounted)) { alert("مبلغ غير صحيح."); return; }
             try {
-                const [salesResponse, expensesResponse] = await Promise.all([
-                    supabaseClient.from('POSSales').select('total_amount').eq('session_id', currentSessionId),
-                    supabaseClient.from('POSExpenses').select('amount').eq('session_id', currentSessionId)
-                ]);
-                if (salesResponse.error) throw salesResponse.error;
-                if (expensesResponse.error) throw expensesResponse.error;
-                const totalSales = salesResponse.data.reduce((sum, current) => sum + current.total_amount, 0);
-                const totalExpenses = expensesResponse.data.reduce((sum, current) => sum + current.amount, 0);
-                const { data: sessionData, error: sessionFetchError } = await supabaseClient.from('POSSessions').select('starting_cash').eq('session_id', currentSessionId).single();
-                if(sessionFetchError) throw sessionFetchError;
-                const startingCash = sessionData.starting_cash;
-                const expectedCash = (startingCash + totalSales) - totalExpenses;
+                // We already have sessionTotalSales and sessionTotalExpenses updated in real-time
+                const expectedCash = (sessionStartingCash + sessionTotalSales) - sessionTotalExpenses;
                 const cashDifference = closingCashCounted - expectedCash;
-                const { error: updateError } = await supabaseClient.from('POSSessions').update({ end_time: getBaghdadISOString(), status: 'Closed', total_sales: totalSales, total_expenses: totalExpenses, closing_cash_counted: closingCashCounted, expected_cash: expectedCash, cash_difference: cashDifference }).eq('session_id', currentSessionId);
+                const { error: updateError } = await supabaseClient.from('POSSessions').update({ end_time: getBaghdadISOString(), status: 'Closed', total_sales: sessionTotalSales, total_expenses: sessionTotalExpenses, closing_cash_counted: closingCashCounted, expected_cash: expectedCash, cash_difference: cashDifference }).eq('session_id', currentSessionId);
                 if (updateError) throw updateError;
                 alert("تم إنهاء الوردية بنجاح وحفظ الإجماليات. سيتم الآن تسجيل الخروج.");
                 sessionStorage.clear();
@@ -570,10 +518,6 @@
                     companyNameDisplay.textContent = settingsData['Company Name'] || "نظام نقاط البيع";
                     companyAddressDisplay.textContent = settingsData['Company address'] || '';
                     companyPhoneDisplay.textContent = settingsData['Company Phone No.'] || '';
-                } else {
-                    companyNameDisplay.textContent = "نظام نقاط البيع";
-                    companyAddressDisplay.textContent = "";
-                    companyPhoneDisplay.textContent = "";
                 }
                 const { data: materialsData, error: materialsError } = await supabaseClient.from('materials').select('material_id, material_name, price_1');
                 if (materialsError) throw materialsError;
@@ -585,22 +529,14 @@
             } catch (error) {
                 console.error("Error loading initial data:", error);
                 alert("فشل في تحميل البيانات الأولية: " + error.message);
-                companyNameDisplay.textContent = "خطأ في التحميل";
             }
         }
 
         function renderFavorites() {
             favoritesPanel.innerHTML = '';
             favoritesPanelExpenses.innerHTML = '';
-
-            // NEW: إضافة زر البحث أولاً
-            const searchBtnHtml = `
-                <button id="add-product-btn" class="favorite-btn" style="background-color: #f0f0f0;" onclick="openSearchModal()">
-                    <span style="font-size: 48px; color: var(--primary-color);">+</span>
-                    <span style="font-weight: bold;">بحث عن منتج</span>
-                </button>`;
+            const searchBtnHtml = `<button id="add-product-btn" class="favorite-btn" style="background-color: #f0f0f0;" onclick="openSearchModal()"><span style="font-size: 48px; color: var(--primary-color);">+</span><span style="font-weight: bold;">بحث عن منتج</span></button>`;
             favoritesPanel.innerHTML += searchBtnHtml;
-
             for (const fav of allFavorites) {
                 const btn = document.createElement('button'); btn.className = 'favorite-btn';
                 const img = document.createElement('img'); img.src = convertGoogleDriveUrl(fav.image_url);
@@ -610,17 +546,78 @@
                 else if (fav.favorite_type === 'Expense') { btn.onclick = () => handleExpenseFavoriteClick(fav); favoritesPanelExpenses.appendChild(btn); }
             }
         }
-        function renderSaleReceipt() {
+
+        function renderSaleReceipt(items = currentSaleItems, isViewOnly = false) {
             salesTbody.innerHTML = ''; let total = 0;
-            for (const [key, item] of currentSaleItems.entries()) {
+            for (const [key, item] of items.entries()) {
                 const tr = document.createElement('tr'); const itemTotal = item.qty * item.price; total += itemTotal;
-                tr.innerHTML = `<td>${item.name}</td><td><input type="number" class="qty-input" value="${item.qty}" data-key="${key}" min="1"></td><td>${item.price.toFixed(2)}</td><td>${itemTotal.toFixed(2)}</td><td><button class="delete-btn" data-key="${key}">X</button></td>`;
+                let qtyInput = `<input type="number" class="qty-input" value="${item.qty}" data-key="${key}" min="1">`;
+                let deleteBtn = `<button class="delete-btn" data-key="${key}">X</button>`;
+                if (isViewOnly) {
+                    qtyInput = `<span>${item.qty}</span>`;
+                    deleteBtn = '';
+                }
+                tr.innerHTML = `<td>${item.name}</td><td>${qtyInput}</td><td>${item.price.toFixed(2)}</td><td>${itemTotal.toFixed(2)}</td><td>${deleteBtn}</td>`;
                 salesTbody.appendChild(tr);
             }
             totalAmountSpan.textContent = total.toFixed(2);
         }
+        
+        async function loadSessionInvoices() {
+            if (!currentSessionId) return;
+            try {
+                const { data, error } = await supabaseClient.from('POSSales').select('*').eq('session_id', currentSessionId).order('sale_time', { ascending: true });
+                if (error) throw error;
+                const invoicesMap = new Map();
+                for (const item of data) {
+                    if (!invoicesMap.has(item.invoice_id)) {
+                        invoicesMap.set(item.invoice_id, { id: item.invoice_id, time: item.sale_time, items: new Map() });
+                    }
+                    invoicesMap.get(item.invoice_id).items.set(item.material_id, { id: item.material_id, name: item.material_name, qty: item.qty, price: item.price_per_unit });
+                }
+                sessionInvoices = Array.from(invoicesMap.values());
+                updateNavDisplay();
+            } catch (error) { console.error("Error loading session invoices:", error); }
+        }
+        
+        function updateNavDisplay() {
+            if (currentInvoiceView.type === 'new') {
+                invoiceNavDisplay.textContent = 'فاتورة جديدة';
+            } else {
+                invoiceNavDisplay.textContent = `فاتورة ${currentInvoiceView.index + 1} / ${sessionInvoices.length}`;
+            }
+        }
+        
+        function displayInvoice(index) {
+            if (index < 0 || index >= sessionInvoices.length) return;
+            const invoice = sessionInvoices[index];
+            renderSaleReceipt(invoice.items, true);
+            currentInvoiceView = { type: 'view', index: index };
+            btnSaveSale.disabled = true;
+            btnPrintReceipt.disabled = false; // NEW
+            favoritesPanel.style.pointerEvents = 'none';
+            favoritesPanel.style.opacity = '0.5';
+            updateNavDisplay();
+        }
+
+        function handleNextInvoice() {
+            if (currentInvoiceView.type === 'new') {
+                 if (sessionInvoices.length > 0) displayInvoice(sessionInvoices.length - 1);
+            } else if (currentInvoiceView.index < sessionInvoices.length - 1) {
+                displayInvoice(currentInvoiceView.index + 1);
+            }
+        }
+        function handlePrevInvoice() {
+             if (currentInvoiceView.index > 0) {
+                displayInvoice(currentInvoiceView.index - 1);
+            }
+        }
 
         function handleFavoriteClick(fav) {
+            if (currentInvoiceView.type === 'view') {
+                alert("لا يمكن تعديل فاتورة مؤرشفة. إبدأ فاتورة جديدة أولاً.");
+                return;
+            }
             const idMatch = fav.account_id.match(/\(([^)]+)\)/);
             const materialId = idMatch ? idMatch[1] : fav.account_id;
             const material = allMaterials.get(materialId);
@@ -630,8 +627,11 @@
             else { currentSaleItems.set(key, { id: material.material_id, name: material.material_name, qty: 1, price: parseFloat(material.price_1) || 0 }); }
             renderSaleReceipt();
         }
+
         function handleExpenseFavoriteClick(fav) { switchTab('expenses'); expenseDescriptionInput.value = fav.display_name; expenseAmountInput.focus(); }
+        
         salesTbody.addEventListener('change', (e) => {
+            if (currentInvoiceView.type === 'view') { e.preventDefault(); return; }
             if (e.target.classList.contains('qty-input')) {
                 const key = e.target.dataset.key; const newQty = parseInt(e.target.value);
                 if (newQty > 0) { currentSaleItems.get(key).qty = newQty; } else { currentSaleItems.delete(key); }
@@ -639,21 +639,35 @@
             }
         });
          salesTbody.addEventListener('click', (e) => {
+            if (currentInvoiceView.type === 'view') return;
             if (e.target.classList.contains('delete-btn')) { const key = e.target.dataset.key; currentSaleItems.delete(key); renderSaleReceipt(); }
         });
         
-        function handleNewSale() { currentSaleItems.clear(); renderSaleReceipt(); }
+        function handleNewSale() { 
+            currentSaleItems.clear(); 
+            renderSaleReceipt(); 
+            currentInvoiceView = { type: 'new', index: -1 };
+            btnSaveSale.disabled = false;
+            btnPrintReceipt.disabled = true; // NEW
+            favoritesPanel.style.pointerEvents = 'auto';
+            favoritesPanel.style.opacity = '1';
+            updateNavDisplay();
+        }
         async function handleSaveSale() {
             if (currentSaleItems.size === 0) return;
             const saleItemsForReceipt = new Map(currentSaleItems);
             const invoice_id = crypto.randomUUID();
             const currentTime = getBaghdadISOString();
             const itemsToInsert = Array.from(saleItemsForReceipt.values()).map(item => ({ session_id: currentSessionId, invoice_id: invoice_id, user_email: currentUser.email, material_id: item.id, material_name: item.name, qty: item.qty, price_per_unit: item.price, total_amount: item.qty * item.price, transaction_type: 'Sale', payment_method: 'Cash', sale_time: currentTime }));
+            const totalSaleAmount = itemsToInsert.reduce((sum, item) => sum + item.total_amount, 0);
             const { error: insertError } = await supabaseClient.from('POSSales').insert(itemsToInsert);
             if (insertError) { alert("فشل في حفظ الفاتورة: " + insertError.message); return; }
             const inventoryUpdates = itemsToInsert.map(item => supabaseClient.rpc('decrease_inventory', { p_material_id: item.material_id, p_qty_to_decrease: item.qty }));
             try { 
                 await Promise.all(inventoryUpdates);
+                sessionTotalSales += totalSaleAmount;
+                updateShiftInfoTab();
+                await loadSessionInvoices();
                 alert("تم حفظ الفاتورة بنجاح.");
                 printReceipt(invoice_id, saleItemsForReceipt);
                 handleNewSale(); 
@@ -670,10 +684,20 @@
             if (!description || isNaN(amount) || amount <= 0) { alert("الرجاء إدخال وصف ومبلغ صحيحين."); return; }
             const { error } = await supabaseClient.from('POSExpenses').insert({ session_id: currentSessionId, user_email: currentUser.email, description: description, amount: amount, expense_time: getBaghdadISOString() });
             if (error) { alert("فشل في حفظ المصروف: " + error.message); } 
-            else { alert("تم حفظ المصروف بنجاح."); expenseDescriptionInput.value = ''; expenseAmountInput.value = ''; }
+            else { 
+                sessionTotalExpenses += amount;
+                updateShiftInfoTab();
+                alert("تم حفظ المصروف بنجاح."); 
+                expenseDescriptionInput.value = ''; 
+                expenseAmountInput.value = ''; 
+            }
         }
         
         function printReceipt(invoiceId, saleItems) {
+            if (saleItems.size === 0) {
+                alert("لا يوجد بيانات لطباعتها.");
+                return;
+            }
             const receiptContainer = document.getElementById('printable-receipt');
             const companyName = companyNameDisplay.textContent;
             const companyAddress = companyAddressDisplay.textContent;
@@ -685,47 +709,23 @@
             for (const item of saleItems.values()) {
                 const itemTotal = item.qty * item.price;
                 total += itemTotal;
-                itemsHtml += `<tr>
-                        <td class="text-center">${itemCounter++}</td>
-                        <td>${item.name}</td>
-                        <td class="text-center">${item.qty}</td>
-                        <td class="text-right">${item.price.toFixed(2)}</td>
-                        <td class="text-right">${itemTotal.toFixed(2)}</td>
-                    </tr>`;
+                itemsHtml += `<tr><td class="text-center">${itemCounter++}</td><td>${item.name}</td><td class="text-center">${item.qty}</td><td class="text-right">${item.price.toFixed(2)}</td><td class="text-right">${itemTotal.toFixed(2)}</td></tr>`;
             }
-            const receiptHtml = `
-                <h3>${companyName}</h3>
-                <p>${companyAddress}</p>
-                <p>${companyPhone}</p>
-                <hr>
-                <p>Cashier: ${currentUser.email}</p>
-                <p>Date: ${now.toLocaleDateString()} ${now.toLocaleTimeString()}</p>
-                <p>Invoice: ${invoiceId.substring(0, 8)}</p>
-                <p>Payment Method: كاش</p>
-                <hr>
-                <table>
-                    <thead>
-                        <tr>
-                            <th class="text-center">#</th>
-                            <th style="text-align:right;">المنتج</th>
-                            <th class="text-center">الكمية</th>
-                            <th class="text-right">السعر</th>
-                            <th class="text-right">المجموع</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        ${itemsHtml}
-                    </tbody>
-                </table>
-                <div class="totals">
-                    <p style="text-align:right;"><strong>الإجمالي: ${total.toFixed(2)}</strong></p>
-                </div>
-                <p style="margin-top: 20px;">شكراً لزيارتكم</p>
-            `;
+            const receiptHtml = `<h3>${companyName}</h3><p>${companyAddress}</p><p>${companyPhone}</p><hr><p>Cashier: ${currentUser.email}</p><p>Date: ${now.toLocaleDateString()} ${now.toLocaleTimeString()}</p><p>Invoice: ${invoiceId.substring(0, 8)}</p><p>Payment Method: كاش</p><hr><table><thead><tr><th class="text-center">#</th><th style="text-align:right;">المنتج</th><th class="text-center">الكمية</th><th class="text-right">السعر</th><th class="text-right">المجموع</th></tr></thead><tbody>${itemsHtml}</tbody></table><div class="totals"><p style="text-align:right;"><strong>الإجمالي: ${total.toFixed(2)}</strong></p></div><p style="margin-top: 20px;">شكراً لزيارتكم</p>`;
             receiptContainer.innerHTML = receiptHtml;
             receiptContainer.classList.remove('hidden');
             window.print();
             receiptContainer.classList.add('hidden');
+        }
+
+        // NEW Print Handler
+        function handlePrintButtonClick() {
+            if (currentInvoiceView.type === 'view') {
+                const invoice = sessionInvoices[currentInvoiceView.index];
+                printReceipt(invoice.id, invoice.items);
+            } else {
+                alert("الرجاء ترحيل الفاتورة أولاً قبل طباعتها.");
+            }
         }
         
         function switchTab(tabName) {
@@ -735,11 +735,18 @@
             document.querySelector(`.tab-button[data-tab="${tabName}"]`).classList.add('active');
         }
 
-        // ==== START: ربط الأحداث الجديدة ====
+        function updateShiftInfoTab() {
+            const expectedCash = sessionStartingCash + sessionTotalSales - sessionTotalExpenses;
+            infoStartingCash.textContent = sessionStartingCash.toFixed(2);
+            infoTotalSales.textContent = sessionTotalSales.toFixed(2);
+            infoExpectedCash.textContent = expectedCash.toFixed(2);
+        }
+
         loginBtn.addEventListener('click', handleLogin);
         startShiftBtn.addEventListener('click', handleStartShift);
         btnSaveSale.addEventListener('click', handleSaveSale);
         btnNewSale.addEventListener('click', handleNewSale);
+        btnPrintReceipt.addEventListener('click', handlePrintButtonClick); // NEW
         btnSaveExpense.addEventListener('click', handleSaveExpense);
         document.getElementById('end-shift-btn').addEventListener('click', handleEndShift);
         document.querySelectorAll('.tab-button').forEach(button => { button.addEventListener('click', () => switchTab(button.dataset.tab)); });
@@ -749,16 +756,22 @@
         modalQtyPlus.addEventListener('click', () => updateModalQuantity(1));
         modalQtyMinus.addEventListener('click', () => updateModalQuantity(-1));
         modalAddBtn.addEventListener('click', addModalProductToCart);
-        // ==== END: ربط الأحداث الجديدة ====
+
+        invoiceNextBtn.addEventListener('click', handleNextInvoice);
+        invoicePrevBtn.addEventListener('click', handlePrevInvoice);
 
         (async function initializePos() {
             const savedUserJSON = sessionStorage.getItem('pos-user');
             if (savedUserJSON) {
                 currentUser = JSON.parse(savedUserJSON);
                 const { data: sessionData } = await supabaseClient.from('POSSessions').select('*').eq('user_email', currentUser.email).eq('status', 'Open').single();
-                if (sessionData) { await resumeSession(sessionData); return; }
+                if (sessionData) { await resumeSession(sessionData); }
+                else { showScreen('login'); handleNewSale();} // Ensure buttons are correct state on new shift
+            } else {
+                showScreen('login');
             }
-            showScreen('login');
+            // Ensure button is disabled on initial load before session
+            btnPrintReceipt.disabled = true;
         })();
     </script>
 </body>
